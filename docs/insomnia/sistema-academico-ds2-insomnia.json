@@ -1,0 +1,150 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_source": "sistema-academico-ds2",
+  "resources": [
+    {
+      "_id": "wrk_ds2",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "Sistema Acadêmico DS II",
+      "scope": "collection",
+      "description": "Coleção da P3 - versão 2.0 (MySQL)"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_ds2",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:3000"
+      }
+    },
+    {
+      "_id": "fld_sistema",
+      "_type": "request_group",
+      "parentId": "wrk_ds2",
+      "name": "01 - Sistema",
+      "metaSortKey": 1
+    },
+    {
+      "_id": "fld_alunos",
+      "_type": "request_group",
+      "parentId": "wrk_ds2",
+      "name": "02 - Alunos",
+      "metaSortKey": 2
+    },
+    {
+      "_id": "req_01",
+      "_type": "request",
+      "parentId": "fld_sistema",
+      "name": "Verificar servidor",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/health",
+      "metaSortKey": 1,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_02",
+      "_type": "request",
+      "parentId": "fld_alunos",
+      "name": "Listar alunos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/alunos",
+      "metaSortKey": 2,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_03",
+      "_type": "request",
+      "parentId": "fld_alunos",
+      "name": "Buscar aluno por ID",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/alunos/1",
+      "metaSortKey": 3,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_04",
+      "_type": "request",
+      "parentId": "fld_alunos",
+      "name": "Cadastrar aluno",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/alunos",
+      "metaSortKey": 4,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"ra\": \"2026001\",\n  \"nome\": \"Marcos Costa\",\n  \"email\": \"marcos.costa@email.com\",\n  \"curso\": \"SI\",\n  \"turma\": \"2º semestre\"\n}"
+      }
+    },
+    {
+      "_id": "req_05",
+      "_type": "request",
+      "parentId": "fld_alunos",
+      "name": "Atualizar aluno",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/api/alunos/1",
+      "metaSortKey": 5,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"ra\": \"2026001\",\n  \"nome\": \"Marcos Costa de Sousa\",\n  \"email\": \"marcos.costa@email.com\",\n  \"curso\": \"SI\",\n  \"turma\": \"2º semestre\"\n}"
+      }
+    },
+    {
+      "_id": "req_06",
+      "_type": "request",
+      "parentId": "fld_alunos",
+      "name": "Excluir aluno",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/alunos/1",
+      "metaSortKey": 6,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_07",
+      "_type": "request",
+      "parentId": "fld_alunos",
+      "name": "Cadastrar RA duplicado",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/alunos",
+      "metaSortKey": 7,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"ra\": \"2026001\",\n  \"nome\": \"Outro Aluno\",\n  \"email\": \"outro@email.com\",\n  \"curso\": \"SI\",\n  \"turma\": \"2º semestre\"\n}"
+      }
+    },
+    {
+      "_id": "req_08",
+      "_type": "request",
+      "parentId": "fld_alunos",
+      "name": "Buscar aluno inexistente",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/alunos/999999",
+      "metaSortKey": 8,
+      "headers": [],
+      "body": {}
+    }
+  ]
+}

@@ -1,8 +1,10 @@
 # Sistema Acadêmico DS II
 
-Sistema acadêmico desenvolvido durante as aulas da disciplina **Desenvolvimento para Servidores II**, utilizando **HTML, CSS e JavaScript** no frontend e **Node.js com Express** no backend.
+Sistema acadêmico desenvolvido durante as aulas da disciplina **Desenvolvimento para Servidores II**, utilizando **HTML, CSS e JavaScript** no frontend, **Node.js com Express** no backend e **MySQL** para a persistência dos dados.
 
-O sistema permite realizar o cadastro de alunos e consultar os alunos cadastrados por meio de uma API REST.
+O sistema permite cadastrar, consultar, atualizar e excluir alunos (CRUD) por meio de uma API REST.
+
+**Versão atual:** 2.0 — integração com MySQL e arquitetura Service e Repository.
 
 ## Identificação
 
@@ -14,16 +16,24 @@ O sistema permite realizar o cadastro de alunos e consultar os alunos cadastrado
 
 ## Funcionalidades
 
-O sistema possui:
+### Frontend
 
-- formulário para cadastro de alunos;
-- campos de RA, nome, e-mail, curso e turma;
+- formulário de cadastro com os campos RA, nome, e-mail, curso e turma;
+- botões **Cadastrar aluno**, **Editar**, **Excluir**, **Atualizar aluno** e **Cancelar edição**;
+- confirmação antes da exclusão;
 - mensagens de sucesso e erro;
-- tabela com os alunos cadastrados;
+- tabela com os alunos cadastrados e total de registros;
 - representação dos dados em JSON;
-- comunicação entre frontend e backend utilizando `fetch()`;
-- API desenvolvida com Node.js e Express;
-- validação dos dados cadastrados.
+- comunicação com o backend utilizando `fetch()`.
+
+### Backend
+
+- API REST com Node.js e Express;
+- CRUD completo de alunos;
+- persistência no MySQL utilizando pool de conexões e consultas preparadas (`mysql2`);
+- variáveis de ambiente com `dotenv`;
+- validação de campos obrigatórios, e-mail e RA duplicado;
+- tratamento de JSON inválido, registro inexistente e rota inexistente.
 
 ## Tecnologias utilizadas
 
@@ -40,114 +50,168 @@ O sistema possui:
 - Node.js
 - Express
 - CORS
+- MySQL
+- mysql2
+- dotenv
+
+## Arquitetura do backend
+
+```text
+Requisição HTTP
+  → Router      (identifica o método e o endpoint)
+  → Controller  (recebe a requisição e produz a resposta HTTP)
+  → Service     (coordena as regras da operação)
+  → Model       (normaliza e valida os dados)
+  → Repository  (executa os comandos SQL)
+  → MySQL       (armazena os dados de forma persistente)
+```
+
+## Configuração do MySQL
+
+1. Instale e inicie o **MySQL Server** (porta padrão `3306`).
+2. Abra o **MySQL Workbench** (ou outro cliente MySQL) e conecte-se ao servidor local.
+3. Execute o script:
+
+```text
+database/schema.sql
+```
+
+O script cria o banco `sistema_academico` e a tabela `alunos` com as colunas `id`, `ra`, `nome`, `email`, `curso`, `turma`, `ativo`, `criado_em` e `atualizado_em`.
+
+Também é possível executá-lo pelo terminal:
+
+```bash
+mysql -u root -p < database/schema.sql
+```
+
+## Variáveis de ambiente
+
+Dentro da pasta `backend`, copie o arquivo de exemplo:
+
+```bash
+cp .env.example .env
+```
+
+Preencha o arquivo `backend/.env` com os dados do seu MySQL:
+
+```text
+PORT=3000
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=
+DB_NAME=sistema_academico
+DB_CONNECTION_LIMIT=10
+```
+
+| Variável | Descrição |
+| --- | --- |
+| `PORT` | Porta do servidor Express |
+| `DB_HOST` | Endereço do servidor MySQL |
+| `DB_PORT` | Porta do MySQL |
+| `DB_USER` | Usuário do MySQL |
+| `DB_PASSWORD` | Senha do usuário do MySQL |
+| `DB_NAME` | Nome do banco de dados |
+| `DB_CONNECTION_LIMIT` | Quantidade máxima de conexões no pool |
+
+Se a senha contiver `#`, envolva o valor em aspas simples (por exemplo, `DB_PASSWORD='minha#senha'`). Sem aspas, o `dotenv` interpreta o restante como comentário.
+
+No MySQL 8.4, que autentica com `caching_sha2_password`, a conexão em `localhost`/`127.0.0.1` obtém a chave pública do servidor automaticamente (`allowPublicKeyRetrieval` em `backend/src/config/database.js`).
+
+O arquivo `backend/.env` contém credenciais e **não é enviado ao GitHub** (está no `.gitignore`).
 
 ## Como executar o projeto
 
 ### Backend
 
-Abra o terminal na raiz do projeto e entre na pasta do backend:
+Com o MySQL em execução e o `.env` configurado:
 
 ```bash
 cd backend
-```
-
-Instale as dependências:
-
-```bash
 npm install
-```
-
-Inicie o servidor:
-
-```bash
 npm run dev
 ```
 
-O backend será iniciado em:
+Saída esperada:
 
 ```text
-http://localhost:3000
+Conexão com o MySQL realizada com sucesso.
+Servidor disponível em http://localhost:3000
 ```
+
+Se o MySQL estiver indisponível ou as credenciais estiverem incorretas, o servidor exibe `Não foi possível conectar ao MySQL` e é encerrado.
 
 ### Frontend
 
-Abra o arquivo:
+Abra o arquivo `frontend/index.html` com a extensão **Live Server** do Visual Studio Code.
+
+O frontend se comunica com a API em:
 
 ```text
-frontend/index.html
-```
-
-Execute-o utilizando a extensão **Live Server** do Visual Studio Code.
-
-O frontend se comunicará com a API disponível em:
-
-```text
-http://localhost:3000/api
+http://localhost:3000/api/alunos
 ```
 
 ## Endpoints disponíveis
 
-### Verificar funcionamento da API
+| Método | Endpoint | Finalidade | Status de sucesso |
+| --- | --- | --- | --- |
+| `GET` | `/api/health` | Verificar o servidor | `200 OK` |
+| `GET` | `/api/alunos` | Listar os alunos | `200 OK` |
+| `GET` | `/api/alunos/:id` | Consultar um aluno | `200 OK` |
+| `POST` | `/api/alunos` | Cadastrar um aluno | `201 Created` |
+| `PUT` | `/api/alunos/:id` | Atualizar um aluno | `200 OK` |
+| `DELETE` | `/api/alunos/:id` | Excluir um aluno | `200 OK` |
 
-**Método:** `GET`
-
-```text
-http://localhost:3000/api/health
-```
-
-Retorna o status de funcionamento do servidor.
-
-### Listar alunos
-
-**Método:** `GET`
-
-```text
-http://localhost:3000/api/alunos
-```
-
-Retorna a lista de alunos cadastrados.
-
-### Cadastrar aluno
-
-**Método:** `POST`
-
-```text
-http://localhost:3000/api/alunos
-```
-
-Exemplo de corpo da requisição:
+Exemplo de corpo para `POST` e `PUT`:
 
 ```json
 {
   "ra": "2026001",
-  "nome": "Artur Barbosa",
-  "email": "artur@email.com",
-  "curso": "SII",
-  "turma": "2 SII"
+  "nome": "Marcos Costa",
+  "email": "marcos.costa@email.com",
+  "curso": "SI",
+  "turma": "2º semestre"
 }
 ```
 
-Em caso de sucesso, a API retorna o status:
+Respostas de erro:
 
-```text
-201 Created
-```
+| Situação | Status |
+| --- | --- |
+| Campo obrigatório vazio ou e-mail inválido | `400 Bad Request` |
+| ID inválido (ex.: `/api/alunos/abc`) | `400 Bad Request` |
+| JSON inválido no corpo da requisição | `400 Bad Request` |
+| Aluno inexistente | `404 Not Found` |
+| Rota inexistente | `404 Not Found` |
+| RA já cadastrado | `409 Conflict` |
+| Falha interna (ex.: banco indisponível) | `500 Internal Server Error` |
 
-## Armazenamento dos dados
+## Coleção do Insomnia
 
-Nesta versão, os dados são mantidos **em memória no backend**.
+A coleção está em `docs/insomnia/` e contém as requisições: Verificar servidor, Listar alunos, Buscar aluno por ID, Cadastrar aluno, Atualizar aluno, Excluir aluno, Cadastrar RA duplicado e Buscar aluno inexistente.
 
-Por esse motivo, os alunos cadastrados são removidos quando o servidor é encerrado ou reiniciado.
+Para importar: **Insomnia → Import → File** e selecione `docs/insomnia/sistema-academico-ds2-insomnia.json`. A variável `base_url` (`http://localhost:3000`) fica no ambiente base da coleção.
 
 ## Evidências
 
-As evidências de funcionamento do projeto estão disponíveis na pasta:
+### P3 — versão 2.0
 
-```text
-docs/evidencias/
-```
+Pasta `docs/evidencias/`:
 
-Arquivos:
+| Arquivo | Conteúdo |
+| --- | --- |
+| `01-frontend.png` | Formulário, tabela com aluno e botões Editar/Excluir |
+| `02-edicao.png` | Formulário em edição com Atualizar aluno e Cancelar edição |
+| `03-servidor-mysql.png` | Terminal com a conexão ao MySQL e o servidor disponível |
+| `04-cadastro-insomnia.png` | `POST /api/alunos` com `201 Created` |
+| `05-atualizacao-insomnia.png` | `PUT /api/alunos/:id` com `200 OK` |
+| `06-exclusao-insomnia.png` | `DELETE /api/alunos/:id` com `200 OK` |
+| `07-banco-dados.png` | `SELECT * FROM alunos;` no MySQL |
+| `08-persistencia.png` | `GET /api/alunos` após reiniciar o backend |
+
+### P2 — versão 1.2
+
+As evidências da P2 foram preservadas em `docs/evidencias/p2/`:
 
 ```text
 01-frontend.png
@@ -156,26 +220,30 @@ Arquivos:
 04-insomnia-get.png
 ```
 
-As evidências apresentam:
-
-- frontend com formulário e aluno cadastrado;
-- backend Express em funcionamento;
-- cadastro de aluno no Insomnia com status `201 Created`;
-- listagem de alunos no Insomnia com status `200 OK`.
-
 ## Estrutura principal
 
 ```text
 sistema-academico-ds2/
 ├── backend/
 │   ├── src/
+│   │   ├── config/
+│   │   │   └── database.js
 │   │   ├── controller/
 │   │   ├── model/
+│   │   ├── repository/
 │   │   ├── routes/
+│   │   ├── service/
 │   │   ├── app.js
 │   │   └── server.js
+│   ├── .env.example
 │   ├── package.json
 │   └── package-lock.json
+├── database/
+│   └── schema.sql
+├── docs/
+│   ├── evidencias/
+│   │   └── p2/
+│   └── insomnia/
 ├── frontend/
 │   ├── css/
 │   ├── js/
@@ -184,8 +252,6 @@ sistema-academico-ds2/
 │   │   ├── service/
 │   │   └── view/
 │   └── index.html
-├── docs/
-│   └── evidencias/
 ├── .gitignore
 └── README.md
 ```
