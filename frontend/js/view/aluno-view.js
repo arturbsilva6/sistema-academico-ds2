@@ -42,6 +42,9 @@ const AlunoView = {
                 "#corpo-tabela-alunos"
             );
 
+        AlunoView.elementos.totalAlunos =
+            document.querySelector("#total-alunos");
+
         AlunoView.elementos.saidaJson =
             document.querySelector("#saida-json");
 
@@ -192,6 +195,12 @@ const AlunoView = {
          * Limpa as linhas anteriores.
          */
         AlunoView.elementos.corpoTabela.innerHTML = "";
+
+        /*
+         * Atualiza a quantidade de alunos exibida.
+         */
+        AlunoView.elementos.totalAlunos.textContent =
+            `Total: ${alunos.length}`;
 
         if (alunos.length === 0) {
             const linha = document.createElement("tr");
