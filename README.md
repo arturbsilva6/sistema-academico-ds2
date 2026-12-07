@@ -190,7 +190,9 @@ Respostas de erro:
 
 A coleção está em `docs/insomnia/` e contém as requisições: Verificar servidor, Listar alunos, Buscar aluno por ID, Cadastrar aluno, Atualizar aluno, Excluir aluno, Cadastrar RA duplicado e Buscar aluno inexistente.
 
-Para importar: **Insomnia → Import → File** e selecione `docs/insomnia/sistema-academico-ds2-insomnia.json`. A variável `base_url` (`http://localhost:3000`) fica no ambiente base da coleção.
+Arquivo exportado pelo Insomnia (formato YAML): `docs/insomnia/sistema-academico-ds2-p3.yaml`.
+
+Para importar: **Insomnia → Import → File** e selecione o arquivo. As requisições usam `http://localhost:3000`. Nas requisições com `:id` (buscar, atualizar e excluir), ajuste o ID para um aluno existente no seu banco.
 
 ## Evidências
 

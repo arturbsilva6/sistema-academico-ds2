@@ -1,0 +1,223 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Sistema Acadêmico DS II
+meta:
+  id: wrk_dda902dc562b43f58ad9fc37ea5e28bc
+  created: 1793657926531
+  modified: 1793657926531
+  description: ""
+collection:
+  - name: 01 - Sistema
+    meta:
+      id: fld_e0a75f16acc94374ba9f6acb476472a7
+      created: 1793657969050
+      modified: 1793657969050
+      sortKey: -1793657969050
+      description: ""
+    children:
+      - url: http://localhost:3000/api/health
+        name: Verificar servidor
+        meta:
+          id: req_960f02d182ca43f7ba09073b8714ef37
+          created: 1793658388234
+          modified: 1793658422459
+          isPrivate: false
+          description: ""
+          sortKey: -1793658388235
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 02 - Alunos
+    meta:
+      id: fld_81a02e604dc840838b348246c2910af8
+      created: 1793657989713
+      modified: 1793657989713
+      sortKey: -1793657989713
+      description: ""
+    children:
+      - url: http://localhost:3000/api/alunos
+        name: Listar alunos
+        meta:
+          id: req_c71f3001c0574dfc9171ebd585035500
+          created: 1793658542666
+          modified: 1793658593163
+          isPrivate: false
+          description: ""
+          sortKey: -1793658542666
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/alunos
+        name: Cadastrar aluno
+        meta:
+          id: req_dc22f8295601442a9f6c4c2b9529fc5d
+          created: 1793658903430
+          modified: 1796599348711
+          isPrivate: false
+          description: ""
+          sortKey: -1793658903430
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "ra": "2026003",
+              "nome": "João da Silva",
+              "email": "joao@example.com",
+              "curso": "SII",
+              "turma": "6 SII"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/alunos/6
+        name: Atualizar aluno
+        meta:
+          id: req_47ab4d56cd4e426cabec3f5ac5887e51
+          created: 1796601065369
+          modified: 1796601124936
+          isPrivate: false
+          description: ""
+          sortKey: -1796601065369
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "ra": "2026003",
+              "nome": "João da Silva Santos",
+              "email": "joao@example.com",
+              "curso": "SII",
+              "turma": "6 SII"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/alunos/6
+        name: Excluir aluno
+        meta:
+          id: req_c41571d72ec948daad1eb99cd28a9b67
+          created: 1796601186879
+          modified: 1796601478433
+          isPrivate: false
+          description: ""
+          sortKey: -1796601186879
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/alunos/5
+        name: Buscar aluno por ID
+        meta:
+          id: req_375c69ba91784c19a14b47f745882790
+          created: 1796602011562
+          modified: 1796602033745
+          isPrivate: false
+          description: ""
+          sortKey: -1796602011562
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/alunos
+        name: Cadastrar RA duplicado
+        meta:
+          id: req_70c588985f0644cb86f6b73e00905528
+          created: 1796603000000
+          modified: 1796603000000
+          isPrivate: false
+          description: "Teste de validação: rejeitar RA já cadastrado (409 Conflict)."
+          sortKey: -1796603000000
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "ra": "2026001",
+              "nome": "Aluno Duplicado",
+              "email": "duplicado@example.com",
+              "curso": "SII",
+              "turma": "6 SII"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/api/alunos/999999
+        name: Buscar aluno inexistente
+        meta:
+          id: req_978a87f6201b4165afa6feedc09f6781
+          created: 1796603100000
+          modified: 1796603100000
+          isPrivate: false
+          description: "Teste de consulta: informar aluno não encontrado (404 Not Found)."
+          sortKey: -1796603100000
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_66d909da7c5a7e026e470a9319498f9420d43c13
+    created: 1793657926535
+    modified: 1793657926535
+environments:
+  name: Base Environment
+  meta:
+    id: env_66d909da7c5a7e026e470a9319498f9420d43c13
+    created: 1793657926533
+    modified: 1793658222122
+    isPrivate: false
+  data:
+    base_url: http://localhost:3000
